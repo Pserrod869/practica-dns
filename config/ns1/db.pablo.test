@@ -1,7 +1,7 @@
 ; Zona directa para pablo.test
 $TTL    604800
 @       IN      SOA     ns1.pablo.test. root.pablo.test. (
-                              1         ; Serial
+                              2         ; Serial
                          604800         ; Refresh
                           86400         ; Retry
                         2419200         ; Expire
@@ -11,6 +11,9 @@ $TTL    604800
 @       IN      NS      ns1.pablo.test.
 @       IN      NS      ns2.pablo.test.
 
+; Servidor de correo con prioridad 10
+@       IN      MX      10 mail.pablo.test.
+
 ; IPs de los DNS
 ns1     IN      A       192.168.57.10
 ns2     IN      A       192.168.57.11
@@ -19,3 +22,6 @@ ns2     IN      A       192.168.57.11
 server1 IN      A       192.168.57.100
 server2 IN      A       192.168.57.101
 mail    IN      A       192.168.57.102
+
+; Alias www apuntando a server1
+www     IN      CNAME   server1.pablo.test.
