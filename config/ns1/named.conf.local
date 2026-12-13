@@ -1,0 +1,10 @@
+// Zonas que gestiona el servidor primario (ns1)
+
+// Zona directa para mi dominio
+zone "pablo.test" {
+    type master;
+    file "/etc/bind/db.pablo.test";
+    // Solo dejo hacer transferencia de zona a ns2
+    allow-transfer { 192.168.57.11; };
+    also-notify { 192.168.57.11; };
+};
