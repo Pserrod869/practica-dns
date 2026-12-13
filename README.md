@@ -24,3 +24,8 @@ Zona declarada en `named.conf.local` con transferencia permitida solo a `ns2` (`
 * **A**: `ns1` (`.10`), `ns2` (`.11`), `server1` (`.100`), `server2` (`.101`) y `mail` (`.102`).
 * **CNAME**: `www` -> `server1.pablo.test`.
 * **MX**: `mail.pablo.test` (prioridad `10`).
+
+## 4. Zona inversa y servidor secundario (`ns2`)
+
+* **Zona inversa (`db.192.168.57`)**: Configurada en `ns1` para `57.168.192.in-addr.arpa` con los registros `PTR` correspondientes (`.10`, `.11`, `.100`, `.101` y `.102`) y transferencia permitida solo a `192.168.57.11`.
+* **Servidor secundario (`ns2`)**: Configurado como `type slave` en `named.conf.local` apuntando al maestro `192.168.57.10` para replicar ambas zonas.
