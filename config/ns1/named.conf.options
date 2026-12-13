@@ -1,0 +1,26 @@
+// Opciones de bind9 para ns2
+
+acl "red_local" {
+    192.168.57.0/24;
+    localhost;
+};
+
+options {
+    directory "/var/cache/bind";
+
+    // Dejo hacer consultas solo a mi red
+    recursion yes;
+    allow-query { red_local; };
+    allow-recursion { red_local; };
+
+    // Lo que no sea mio lo mando a 1.1.1.1
+    forwarders {
+        1.1.1.1;
+    };
+
+    dnssec-validation no;
+
+    // Escucha en local y en la IP de ns2
+    listen-on { 127.0.0.1; 192.168.57.11; };
+    listen-on-v6 { none; };
+};
