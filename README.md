@@ -16,3 +16,11 @@ En el `Vagrantfile` he creado tres máquinas:
 * **ACL `red_local`**: Solo dejo hacer consultas a `192.168.57.0/24` y `localhost`.
 * **Forwarders**: Pongo `1.1.1.1` para resolver dominios externos.
 * **Listen-on**: Escucha en `127.0.0.1` y en la IP de cada servidor (`.10` y `.11`).
+
+## 3. Zona directa (`db.pablo.test`)
+
+Zona declarada en `named.conf.local` con transferencia permitida solo a `ns2` (`192.168.57.11`). Registros añadidos:
+* **NS**: `ns1` y `ns2`.
+* **A**: `ns1` (`.10`), `ns2` (`.11`), `server1` (`.100`), `server2` (`.101`) y `mail` (`.102`).
+* **CNAME**: `www` -> `server1.pablo.test`.
+* **MX**: `mail.pablo.test` (prioridad `10`).
