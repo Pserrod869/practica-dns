@@ -1,0 +1,15 @@
+// Zonas secundarias en ns2
+
+// Zona directa recibida desde ns1
+zone "pablo.test" {
+    type slave;
+    file "db.pablo.test";
+    masters { 192.168.57.10; };
+};
+
+// Zona inversa recibida desde ns1
+zone "57.168.192.in-addr.arpa" {
+    type slave;
+    file "db.192.168.57";
+    masters { 192.168.57.10; };
+};
