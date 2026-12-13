@@ -1,10 +1,19 @@
-// Zonas que gestiona el servidor primario (ns1)
+// Zonas que gestiona ns1
 
 // Zona directa para mi dominio
 zone "pablo.test" {
     type master;
     file "/etc/bind/db.pablo.test";
     // Solo dejo hacer transferencia de zona a ns2
+    allow-transfer { 192.168.57.11; };
+    also-notify { 192.168.57.11; };
+};
+
+// Zona inversa para la red 192.168.57.0/24
+zone "57.168.192.in-addr.arpa" {
+    type master;
+    file "/etc/bind/db.192.168.57";
+    // Aqui tambien dejo transferir solo a ns2
     allow-transfer { 192.168.57.11; };
     also-notify { 192.168.57.11; };
 };
